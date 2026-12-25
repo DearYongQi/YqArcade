@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J2ME Player</title>
+    <link rel="stylesheet" href="player.css">
+</head>
+<style>
+    html, body {
+        height: 100%;
+    }
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: sans;
+    }
+    #screen-area {
+        background-color: #d0d0d0;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #display {
+        background-color: white;
+        image-rendering: pixelated;
+    }
+    #display:focus {
+        outline: none;
+    }
+    #loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+    }
+    #loading[hidden] {
+        display: none;
+    }
+    #loading.fade-out {
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+
+    #loading-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    #loading-progress-row {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        position: relative;
+    }
+
+    #loading-progress-bar {
+        width: 260px;
+        height: 20px;
+        border: 2px solid #cccccc;
+        background: #1a1a1a;
+        border-radius: 3px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    #loading-progress-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #4CAF50, #66BB6A);
+        transition: width 0.1s linear;
+        border-radius: 1px;
+    }
+
+    #loading-mario {
+        position: absolute;
+        image-rendering: pixelated;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    #loading-text {
+        color: #cccccc;
+        font-size: 1.2em;
+        font-family: monospace;
+        letter-spacing: 2px;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+    }
+
+    #loading-dots span {
+        display: inline-block;
+        animation: loading-blink 1.4s ease-in-out infinite;
+        opacity: 0;
+    }
+    #loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+    #loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes loading-blink {
+        0%, 100% { opacity: 0; }
+        50% { opacity: 1; }
+    }
+
+    #screen-bg {
+        position: absolute;
+        top: -20px; left: -20px; right: -20px; bottom: -20px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        /* filter: blur(20px) brightness(0.4); */
+        z-index: 0;
+        /* opacity: 0; */
+        transition: opacity 0.8s ease;
+    }
+    #screen-bg.active {
+        opacity: 1;
+    }
+
+    .keypad-part {
+        background-color: #d0d0d0;
+        padding: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .key-grid {
+        display: grid;
+        gap: 6px;
+        width: 100%;
+        height: 100%;
+    }
+
+    .left-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+    }
+
+    .right-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+    }
+
+    .key {
+        background-color: #3a3a3a;
+        color: #e0e0e0;
+        border: 1px solid #555;
+        border-radius: 5px;
+        font-size: 1.5em;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        user-select: none;
+        transition: background-color 0.1s ease, transform 0.05s ease;
+        line-height: 1.1;
+    }
+    .key span {
+        font-size: 0.4em;
+        font-weight: normal;
+        margin-top: 2px;
+        color: #aaa;
+    }
+
+    .key.active {
+        background-color: #6a6a6a;
+        transform: scale(0.95);
+    }
+
+    .arrow-key {
+        font-size: 2em;
+    }
+
+    .ok-key {
+        font-size: 1.3em;
+    }
+
+    /* 拨号盘星号键放大居中 */
+    [data-key="NumpadMultiply"] {
+        font-size: 2.1em;
+        padding-top: 0.25em;
+    }
+
+    .small-key {
+        width: 70%;
+        height: 70%;
+        font-size: 0.9em;
+        align-self: end;
+        padding: 2px;
+        line-height: 1;
+    }
+
+    .small-key-left {
+        justify-self: left;
+    }
+
+    .small-key-right {
+        justify-self: right;
+    }
+
+    #left-keys,
+    #right-keys {
+        display: none;
+        position: absolute;
+        bottom: 0;
+    }
+
+    #left-keys {
+        left: 0;
+    }
+
+    #right-keys {
+        right: 0;
+    }
+
+    #screen-area {
+        background-color: #d0d0d0;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    body.kbd-portrait #left-keys,
+    body.kbd-portrait #right-keys,
+    body.kbd-landscape #left-keys,
+    body.kbd-landscape #right-keys,
+    body.kbd-tablet #left-keys,
+    body.kbd-tablet #right-keys {
+        display: flex;
+    }
+
+    body.kbd-portrait #left-keys,
+    body.kbd-portrait #right-keys {
+        width: 50%;
+        height: 220px;
+    }
+
+    body.kbd-landscape #left-keys,
+    body.kbd-landscape #right-keys {
+        width: 220px;
+        height: 100%;
+    }
+
+    body.kbd-landscape #left-keys .key-grid,
+    body.kbd-landscape #right-keys .key-grid {
+        max-height: 400px;
+    }
+
+    body.kbd-tablet #left-keys,
+    body.kbd-tablet #right-keys {
+        width: 150px;
+    }
+
+    body.kbd-tablet #right-keys {
+        right: 80px;
+        height: 200px;
+    }
+
+    body.kbd-tablet #left-keys {
+        height: 150px;
+    }
+
+    body.kbd-tablet .keypad-part {
+        background-color: transparent;
+        padding: 6px;
+    }
+
+    body.kbd-tablet .key-grid {
+        gap: 5px;
+    }
+
+    body.kbd-tablet .key {
+        font-size: 1.0em;
+    }
+
+    body.kbd-tablet .key.arrow-key {
+        font-size: 1.4em;
+    }
+
+    body.kbd-tablet .skin-btn {
+        background: #3a3a3a;
+    }
+
+    /* 拖拽手柄 - 仅平板端显示 */
+    .drag-handle {
+        display: none;
+    }
+    body.kbd-tablet .drag-handle {
+        display: flex;
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 32px;
+        height: 16px;
+        background: rgba(58, 58, 58, 0.8);
+        color: #aaa;
+        font-size: 10px;
+        letter-spacing: -1px;
+        line-height: 16px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px 4px 0 0;
+        cursor: grab;
+        user-select: none;
+        z-index: 50;
+    }
+    body.kbd-tablet .drag-handle:active {
+        cursor: grabbing;
+    }
+
+    body.kbd-portrait #screen-area {
+        bottom: 220px;
+    }
+
+    body.kbd-landscape #screen-area {
+        left: 220px;
+        right: 220px;
+    }
+
+    /* ========== 换肤按钮 ========== */
+    .skin-btn {
+        background: #2a2a2a;
+        border: 1px solid #3a3a3a;
+        color: #e0e0e0;
+        font-size: 1.4em;
+    }
+    .skin-btn:active {
+        background: #444;
+        color: #ccc;
+    }
+
+    /* ========== 皮肤2：活力橙 ========== */
+    body.skin-vibrant .keypad-part {
+        background-color: #1a0800 !important;
+    }
+    body.skin-vibrant .key {
+        background-color: #e0551f;
+        border-color: #ff7840;
+        color: #fff;
+    }
+    body.skin-vibrant .key.active {
+        background-color: #ff7840;
+    }
+    body.skin-vibrant .key span {
+        color: #ffb080;
+    }
+    body.skin-vibrant .ok-key {
+        background-color: #c04010;
+        border-color: #e0551f;
+    }
+
+    /* ========== 皮肤3：深海蓝 ========== */
+    body.skin-ocean .keypad-part {
+        background-color: #080e1a !important;
+    }
+    body.skin-ocean .key {
+        background-color: #1a3a60;
+        border-color: #2a5a90;
+        color: #c8e0ff;
+    }
+    body.skin-ocean .key.active {
+        background-color: #2a5a90;
+    }
+    body.skin-ocean .key span {
+        color: #6090c0;
+    }
+    body.skin-ocean .ok-key {
+        background-color: #102848;
+        border-color: #1a3a60;
+    }
+
+    /* ========== 皮肤4：复古棕 —— 木纹质感 ========== */
+    body.skin-retro .keypad-part {
+        background-color: #0d0804 !important;
+    }
+    body.skin-retro .key {
+        background:
+            repeating-linear-gradient(2deg,
+                rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px,
+                transparent 1px, transparent 3px,
+                rgba(0,0,0,0.05) 3px, rgba(0,0,0,0.05) 4px),
+            linear-gradient(180deg, #7a5030 0%, #5c3a20 50%, #4a2a18 100%);
+        border: 2px solid #3a2010;
+        color: #f0d8b8;
+        box-shadow: 0 2px 0 #2a1808, 0 1px 4px rgba(0,0,0,0.3);
+        border-radius: 4px;
+    }
+    body.skin-retro .key.active {
+        background:
+            repeating-linear-gradient(2deg,
+                rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px,
+                transparent 1px, transparent 3px,
+                rgba(0,0,0,0.08) 3px, rgba(0,0,0,0.08) 4px),
+            linear-gradient(180deg, #4a2a18 0%, #3a2010 50%, #2a1808 100%);
+        color: #e8c898;
+        box-shadow: 0 0px 0 #2a1808, 0 1px 3px rgba(0,0,0,0.4);
+        transform: translateY(2px);
+    }
+    body.skin-retro .key span {
+        color: #a08060;
+    }
+    body.skin-retro .ok-key {
+        background:
+            repeating-linear-gradient(2deg,
+                rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px,
+                transparent 1px, transparent 3px,
+                rgba(0,0,0,0.06) 3px, rgba(0,0,0,0.06) 4px),
+            linear-gradient(180deg, #887050 0%, #6b5030 50%, #584020 100%);
+        border-color: #4a3018;
+        color: #ffe8c8;
+    }
+
+    /* ========== 皮肤5：暗夜紫 ========== */
+    body.skin-purple .keypad-part {
+        background-color: #10081a !important;
+    }
+    body.skin-purple .key {
+        background-color: #382050;
+        border-color: #583080;
+        color: #e0c8ff;
+    }
+    body.skin-purple .key.active {
+        background-color: #583080;
+    }
+    body.skin-purple .key span {
+        color: #9070c0;
+    }
+    body.skin-purple .ok-key {
+        background-color: #281840;
+        border-color: #382050;
+    }
+
+    /* ========== 皮肤6：霓虹橙 —— 外发光 + 辉光文字 ========== */
+    body.skin-neon .keypad-part {
+        background-color: #0a0a0a !important;
+    }
+    body.skin-neon .key {
+        background-color: #1a0a00;
+        border-color: #ff4400;
+        color: #ff8844;
+        box-shadow: 0 0 12px rgba(255,68,0,0.6), 0 0 4px rgba(255,136,68,0.3) inset;
+        text-shadow: 0 0 8px rgba(255,136,68,0.7);
+    }
+    body.skin-neon .key.active {
+        background-color: #2a1800;
+        box-shadow: 0 0 20px rgba(255,68,0,0.9), 0 0 8px rgba(255,136,68,0.5) inset;
+        color: #ffaa66;
+        text-shadow: 0 0 12px rgba(255,170,102,1);
+    }
+    body.skin-neon .key span {
+        color: #cc6622;
+        text-shadow: 0 0 4px rgba(255,68,0,0.4);
+    }
+    body.skin-neon .ok-key {
+        background-color: #220800;
+        border-color: #ff4400;
+        box-shadow: 0 0 16px rgba(255,68,0,0.7), 0 0 6px rgba(255,136,68,0.4) inset;
+    }
+
+    /* ========== 皮肤7：3D冰蓝 —— 渐变凸起 + 高光线 + 按下凹陷 ========== */
+    body.skin-crystal .keypad-part {
+        background-color: #060e16 !important;
+    }
+    body.skin-crystal .key {
+        background: linear-gradient(180deg, #1a3a60 0%, #0d2240 60%, #0a1a30 100%);
+        border: 2px solid #2a6aaa;
+        color: #88c8ff;
+        box-shadow: 0 3px 0 #0a1a30, 0 1px 6px rgba(0,0,0,0.4), 0 1px 0 rgba(120,200,255,0.15) inset;
+        position: relative;
+    }
+    body.skin-crystal .key::after {
+        content: '';
+        position: absolute; top: 1px; left: 3px; right: 3px; height: 30%;
+        background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 100%);
+        border-radius: 2px; pointer-events: none;
+    }
+    body.skin-crystal .key.active {
+        background: linear-gradient(180deg, #0d2240 0%, #061830 60%, #041020 100%);
+        box-shadow: 0 1px 0 #0a1a30, 0 0 4px rgba(0,0,0,0.6), 0 -1px 3px rgba(0,0,0,0.15) inset;
+        color: #66b8ff;
+        transform: translateY(2px);
+    }
+    body.skin-crystal .key.active::after {
+        opacity: 0.4;
+    }
+    body.skin-crystal .key span {
+        color: #4488aa;
+    }
+    body.skin-crystal .ok-key {
+        background: linear-gradient(180deg, #224870 0%, #152e48 60%, #0e2038 100%);
+        border-color: #3a80cc;
+        box-shadow: 0 3px 0 #0a1a30, 0 1px 6px rgba(0,0,0,0.4), 0 1px 0 rgba(120,200,255,0.2) inset;
+    }
+
+    /* ========== 皮肤8：磨砂黑 —— 半透明 + 柔和边框 ========== */
+    body.skin-frost .keypad-part {
+        background-color: #0d0d0d !important;
+    }
+    body.skin-frost .key {
+        background: rgba(30,30,30,0.65);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: #ccc;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3), 0 1px 0 rgba(255,255,255,0.04) inset;
+        border-radius: 6px;
+    }
+    body.skin-frost .key.active {
+        background: rgba(50,50,50,0.75);
+        border-color: rgba(255,255,255,0.2);
+        box-shadow: 0 1px 4px rgba(0,0,0,0.2), 0 1px 0 rgba(255,255,255,0.06) inset;
+    }
+    body.skin-frost .key span {
+        color: #666;
+    }
+    body.skin-frost .ok-key {
+        background: rgba(40,40,40,0.7);
+        border-color: rgba(255,255,255,0.15);
+    }
+
+    /* ========== 皮肤9：暗金紫 —— 金属质感 + 底部阴影 ========== */
+    body.skin-aurum .keypad-part {
+        background-color: #0e0814 !important;
+    }
+    body.skin-aurum .key {
+        background: linear-gradient(180deg, #2a1840 0%, #1a1030 50%, #140828 100%);
+        border: 2px solid #8060c0;
+        color: #d0b8ff;
+        box-shadow: 0 3px 0 #0a0410, 0 1px 8px rgba(0,0,0,0.5), 0 1px 0 rgba(200,160,255,0.12) inset;
+        position: relative;
+    }
+    body.skin-aurum .key::after {
+        content: '';
+        position: absolute; top: 2px; left: 4px; right: 4px; height: 25%;
+        background: linear-gradient(180deg, rgba(200,160,255,0.12) 0%, transparent 100%);
+        border-radius: 2px; pointer-events: none;
+    }
+    body.skin-aurum .key.active {
+        background: linear-gradient(180deg, #3a2050 0%, #201040 50%, #180a30 100%);
+        border-color: #a080e0;
+        box-shadow: 0 1px 0 #0a0410, 0 0 6px rgba(128,96,192,0.4), 0 -1px 4px rgba(0,0,0,0.2) inset;
+        color: #e8d0ff;
+        transform: translateY(2px);
+    }
+    body.skin-aurum .key.active::after {
+        opacity: 0.5;
+    }
+    body.skin-aurum .key span {
+        color: #7058a0;
+    }
+    body.skin-aurum .ok-key {
+        background: linear-gradient(180deg, #382058 0%, #241838 50%, #1a1030 100%);
+        border-color: #9068d0;
+        box-shadow: 0 3px 0 #0a0410, 0 1px 8px rgba(0,0,0,0.5), 0 1px 0 rgba(200,160,255,0.15) inset;
+    }
+
+    /* ========== 按键映射面板 ========== */
+    #keymap-panel {
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        z-index: 2000; display: none;
+    }
+    #keymap-panel.show { display: block; }
+    .keymap-backdrop {
+        position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.65);
+    }
+    .keymap-dialog {
+        position: absolute; top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        background: #1a1a2e; border: 1px solid #3a3a5e;
+        border-radius: 8px; padding: 16px 20px;
+        min-width: 300px; max-height: 85vh; overflow-y: auto;
+        color: #e0e0e0; font-size: 0.95em;
+        scrollbar-width: none;
+    }
+    .keymap-dialog::-webkit-scrollbar { display: none; }
+    .keymap-dialog h3 {
+        margin: 0 0 12px 0; font-size: 1.05em; color: #fff;
+    }
+    .keymap-dialog h3 span { font-size: 0.65em; color: #888; font-weight: normal; }
+    #keymap-table {
+        width: 100%; border-collapse: collapse;
+    }
+    #keymap-table th, #keymap-table td {
+        padding: 5px 10px; text-align: center;
+        border-bottom: 1px solid #2a2a3e;
+    }
+    #keymap-table th {
+        color: #777; font-size: 0.8em; font-weight: normal;
+    }
+    .km-gamekey { color: #ff9800; font-weight: bold; font-size: 1.05em; }
+    .km-physkey {
+        color: #64b5f6; cursor: pointer; border-radius: 4px;
+        transition: background 0.15s; min-width: 50px; display: inline-block;
+        padding: 3px 8px;
+    }
+    .km-physkey:hover { background: #2a2a4e; }
+    .km-physkey.listening {
+        color: #ffeb3b;
+        animation: km-pulse 0.6s ease-in-out infinite alternate;
+    }
+    @keyframes km-pulse {
+        from { background: #2a2a4e; }
+        to { background: #4a4a2e; }
+    }
+    .km-gamepadkey {
+        color: #81c784; cursor: pointer; border-radius: 4px;
+        transition: background 0.15s; min-width: 50px; display: inline-block;
+        padding: 3px 8px;
+    }
+    .km-gamepadkey:hover { background: #2a3e2a; }
+    .km-gamepadkey.listening {
+        color: #ffeb3b;
+        animation: km-pulse 0.6s ease-in-out infinite alternate;
+    }
+    #keymap-reset-kbd, #keymap-reset-gp {
+        margin-top: 12px; padding: 5px 14px;
+        background: #333; border: 1px solid #555;
+        color: #aaa; border-radius: 4px; cursor: pointer; font-size: 0.8em;
+        margin-right: 6px;
+    }
+    #keymap-reset-kbd:hover, #keymap-reset-gp:hover { background: #444; color: #ddd; }
+
+    /* ========== 设置面板 ========== */
+    #settings-panel {
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        z-index: 2100; display: none;
+    }
+    #settings-panel.open { display: block; }
+    .settings-backdrop {
+        position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.65);
+    }
+    .settings-dialog {
+        position: absolute; top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        background: #1a1a2e; border: 1px solid #3a3a5e;
+        border-radius: 10px; padding: 18px 22px;
+        min-width: 300px; max-width: 360px;
+        color: #e0e0e0; font-size: 0.95em;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+    .settings-dialog h3 {
+        margin: 0 0 16px 0; font-size: 1.1em; color: #fff;
+        text-align: center; font-weight: normal; letter-spacing: 2px;
+    }
+    .settings-section {
+        margin-bottom: 16px;
+    }
+    .settings-label {
+        font-size: 0.85em; color: #888; margin-bottom: 8px;
+    }
+    .skin-options {
+        display: flex; gap: 8px;
+    }
+    .skin-opt {
+        flex: 1; padding: 10px 4px;
+        background: #22223a; border: 2px solid #2a2a4e;
+        border-radius: 8px; color: #888; cursor: pointer;
+        font-size: 0.95em; text-align: center;
+        transition: all 0.15s; user-select: none;
+        min-width: 0;
+    }
+    .skin-opt.active {
+        border-color: #ff9800; color: #ff9800;
+        background: #2a221a; box-shadow: 0 0 8px rgba(255,152,0,0.15);
+    }
+    .skin-opt:active { background: #2a2a4e; }
+
+    .settings-actions {
+        display: flex; gap: 8px; justify-content: flex-end;
+        margin-top: 22px;
+    }
+    .settings-actions button {
+        padding: 7px 22px; border-radius: 6px;
+        font-size: 0.9em; cursor: pointer; transition: all 0.15s;
+        border: none; user-select: none;
+    }
+    #btn-settings-cancel {
+        background: #2a2a3e; color: #999;
+    }
+    #btn-settings-cancel:active { background: #3a3a4e; color: #ddd; }
+    #btn-settings-apply {
+        background: #ff9800; color: #1a1a1a; font-weight: bold;
+    }
+    #btn-settings-apply:active { background: #ffb74d; }
+</style>
+<body>
+    <div id="screen-area">
+        <div id="screen-bg"></div>
+        <canvas tabindex="0" id="display" style="display: none;"></canvas>
+        <div id="loading">
+            <div id="loading-inner">
+                <div id="loading-progress-row">
+                    <div id="loading-progress-bar">
+                        <div id="loading-progress-fill"></div>
+                    </div>
+                    <canvas id="loading-mario" width="24" height="32"></canvas>
+                </div>
+                <div id="loading-text">loading<span id="loading-dots"><span>.</span><span>.</span><span>.</span></span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 左侧：方向键 + 功能键 -->
+    <div id="left-keys" class="keypad-part">
+        <div class="drag-handle" title="拖动调整位置，双击还原">⋮⋮</div>
+        <div class="key-grid right-grid">
+            <button data-key="F1" class="key">L</button>
+            <button data-key="ArrowUp" class="key arrow-key" aria-label="Up">↑</button>
+            <button data-key="F2" class="key">R</button>
+            <button data-key="ArrowLeft" class="key arrow-key" aria-label="Left">←</button>
+            <button data-key="Enter" class="key ok-key">OK</button>
+            <button data-key="ArrowRight" class="key arrow-key" aria-label="Right">→</button>
+            <button data-key="Escape" class="key">Esc</button>
+            <button data-key="ArrowDown" class="key arrow-key" aria-label="Down">↓</button>
+            <button id="btn-skin" class="key skin-btn" title="设置">设</button>
+        </div>
+    </div>
+
+    <!-- 右侧：数字键盘 -->
+    <div id="right-keys" class="keypad-part">
+        <div class="drag-handle" title="拖动调整位置，双击还原">⋮⋮</div>
+        <div class="key-grid left-grid">
+            <button data-key="Digit1" class="key">1</button>
+            <button data-key="Digit2" class="key">2 <span>ABC</span></button>
+            <button data-key="Digit3" class="key">3 <span>DEF</span></button>
+            <button data-key="Digit4" class="key">4 <span>GHI</span></button>
+            <button data-key="Digit5" class="key">5 <span>JKL</span></button>
+            <button data-key="Digit6" class="key">6 <span>MNO</span></button>
+            <button data-key="Digit7" class="key">7 <span>PQRS</span></button>
+            <button data-key="Digit8" class="key">8 <span>TUV</span></button>
+            <button data-key="Digit9" class="key">9 <span>WXYZ</span></button>
+            <button data-key="NumpadMultiply" class="key">*</button>
+            <button data-key="Digit0" class="key">0 <span>+</span></button>
+            <button data-key="NumpadDivide" class="key">#</button>
+        </div>
+    </div>
+
+
+    <!-- 存档/读档弹窗 -->
+    <div id="save-modal-overlay">
+        <div id="save-modal">
+            <h2 id="save-modal-title" class="save-picker-title">选择存档槽位</h2>
+            <div class="slots" id="save-slots"></div>
+            <div class="actions">
+                <button id="btn-modal-cancel">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认弹窗 -->
+    <div id="delete-confirm-overlay">
+        <div id="delete-confirm">
+            <p class="delete-confirm-msg"></p>
+            <div class="actions">
+                <button id="btn-delete-cancel">取消</button>
+                <button id="btn-delete-confirm" class="danger">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 覆盖确认弹窗 -->
+    <div id="overwrite-confirm-overlay">
+        <div id="overwrite-confirm">
+            <p class="overwrite-confirm-msg"></p>
+            <div class="actions">
+                <button id="btn-overwrite-cancel">取消</button>
+                <button id="btn-overwrite-confirm" class="danger">确认覆盖</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 按键映射面板 -->
+    <div id="keymap-panel">
+        <div class="keymap-backdrop"></div>
+        <div class="keymap-dialog">
+            <h3>按键映射 <span>按P开关 | 点击键盘键列改键 | 点击手柄键列对手柄</span></h3>
+            <table id="keymap-table">
+                <thead><tr><th>游戏键</th><th>键盘键</th><th>手柄键</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            <button id="keymap-reset-kbd">恢复键盘默认</button>
+            <button id="keymap-reset-gp">恢复手柄默认</button>
+        </div>
+    </div>
+
+    <!-- 设置面板 -->
+    <div id="settings-panel">
+        <div class="settings-backdrop"></div>
+        <div class="settings-dialog">
+            <h3>设置</h3>
+            <div class="settings-section">
+                <div class="settings-label">皮肤</div>
+                <div class="skin-options">
+                    <button class="skin-opt active" data-skin="">默认</button>
+                    <button class="skin-opt" data-skin="skin-vibrant">活力橙</button>
+                    <button class="skin-opt" data-skin="skin-ocean">深海蓝</button>
+                </div>
+                <div class="skin-options" style="margin-top:6px">
+                    <button class="skin-opt" data-skin="skin-retro">复古棕</button>
+                    <button class="skin-opt" data-skin="skin-purple">暗夜紫</button>
+                    <button class="skin-opt" data-skin="skin-neon">霓虹橙</button>
+                </div>
+                <div class="skin-options" style="margin-top:6px">
+                    <button class="skin-opt" data-skin="skin-crystal">3D冰蓝</button>
+                    <button class="skin-opt" data-skin="skin-frost">磨砂黑</button>
+                    <button class="skin-opt" data-skin="skin-aurum">暗金紫</button>
+                </div>
+            </div>
+            <div class="settings-actions">
+                <button id="btn-settings-cancel">取消</button>
+                <button id="btn-settings-apply">应用</button>
+            </div>
+        </div>
+    </div>
+
+        <script src="cheerpj/loader.js"></script>
+    <script type="module" src="./src/main.js"></script>
+    <script>
+        (function initSettingsPanel() {
+            const SKIN_KEY = 'j2me-kbd-skin';
+            const PANEL = document.getElementById('settings-panel');
+            const btn = document.getElementById('btn-skin');
+            if (!btn || !PANEL) return;
+
+            const skins = ['', 'skin-vibrant', 'skin-ocean', 'skin-retro', 'skin-purple', 'skin-neon', 'skin-crystal', 'skin-frost', 'skin-aurum'];
+            let savedSkin = localStorage.getItem(SKIN_KEY) || '';
+            savedSkin && document.body.classList.add(savedSkin);
+
+            // 打开设置面板时同步状态到 UI
+            btn.addEventListener('click', function () {
+                var skinOpts = PANEL.querySelectorAll('.skin-opt');
+                skinOpts.forEach(function (el) {
+                    el.classList.toggle('active', el.dataset.skin === savedSkin);
+                });
+                PANEL.classList.add('open');
+            });
+
+            // 皮肤选项点击（仅 UI 状态，不生效）
+            PANEL.querySelectorAll('.skin-opt').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    PANEL.querySelectorAll('.skin-opt').forEach(function (e) { e.classList.remove('active'); });
+                    el.classList.add('active');
+                });
+            });
+
+            // 取消：关闭面板，不保存
+            document.getElementById('btn-settings-cancel').addEventListener('click', function () {
+                PANEL.classList.remove('open');
+            });
+
+            // 应用：切换皮肤并保存
+            document.getElementById('btn-settings-apply').addEventListener('click', function () {
+                var active = PANEL.querySelector('.skin-opt.active');
+                if (active) {
+                    var newSkin = active.dataset.skin;
+                    skins.forEach(function (s) { s && document.body.classList.remove(s); });
+                    newSkin && document.body.classList.add(newSkin);
+                    localStorage.setItem(SKIN_KEY, newSkin);
+                    savedSkin = newSkin;
+                }
+                PANEL.classList.remove('open');
+            });
+        })();
+    </script>
+    <script>
+        (function initKeymap() {
+            var STORAGE_KEY = 'j2me-custom-remap';
+            var GAMEPAD_STORAGE_KEY = 'j2me-gamepad-remap';
+            var GAME_KEYS = [
+                { code: -6, label: 'L' },
+                { code: -7, label: 'R' },
+                { code: 38, label: '↑' },
+                { code: 40, label: '↓' },
+                { code: 37, label: '←' },
+                { code: 39, label: '→' },
+                { code: 13, label: 'OK' },
+                { code: 49, label: '1' },
+                { code: 50, label: '2' },
+                { code: 51, label: '3' },
+                { code: 52, label: '4' },
+                { code: 53, label: '5' },
+                { code: 54, label: '6' },
+                { code: 55, label: '7' },
+                { code: 56, label: '8' },
+                { code: 57, label: '9' },
+                { code: 48, label: '0' },
+                { code: 42, label: '*' },
+                { code: 35, label: '#' },
+            ];
+
+            var GAMEPAD_LABELS = {
+                'b0': 'A', 'b1': 'B', 'b2': 'X', 'b3': 'Y',
+                'b4': 'LB', 'b5': 'RB', 'b6': 'LT', 'b7': 'RT',
+                'b8': 'Select', 'b9': 'Start', 'b10': 'L3', 'b11': 'R3',
+                'b12': '↑', 'b13': '↓', 'b14': '←', 'b15': '→', 'b16': 'Home',
+                'axis0-': '←轴', 'axis0+': '→轴', 'axis1-': '↑轴', 'axis1+': '↓轴',
+                'axis6-': '←D轴', 'axis6+': '→D轴', 'axis7-': '↑D轴', 'axis7+': '↓D轴'
+            };
+
+            function physKeyLabel(code) {
+                if (!code) return '—';
+                var m = {
+                    'ArrowUp': '↑', 'ArrowDown': '↓', 'ArrowLeft': '←', 'ArrowRight': '→',
+                    'Enter': 'Enter', 'Space': '空格', 'Escape': 'Esc',
+                    'Backspace': 'BS', 'Delete': 'Del', 'Tab': 'Tab',
+                    'F1': 'F1', 'F2': 'F2', 'F3': 'F3',
+                    'SoftLeft': 'L键', 'SoftRight': 'R键',
+                };
+                if (m[code]) return m[code];
+                if (/^Digit\d$/.test(code)) return code.slice(5);
+                if (/^Numpad\d$/.test(code)) return '小' + code.slice(6);
+                if (/^Key[A-Z]$/.test(code)) return code.slice(3);
+                return code;
+            }
+
+            // customRemap: { 'KeyS': 'ArrowDown', 'KeyK': 'Enter' } — 物理键→目标物理键
+            var customRemap = {};
+            // customGamepadRemap: { 'b0': 'Enter', 'axis0-': 'ArrowLeft' } — 手柄按钮/轴→目标物理键
+            var customGamepadRemap = {};
+            var listening = null;
+            var gamepadListening = null;
+            var panel, tbody;
+
+            function load() {
+                try { customRemap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+                catch(e) { customRemap = {}; }
+                window.customRemap = customRemap;
+            }
+
+            function loadGamepad() {
+                try { customGamepadRemap = JSON.parse(localStorage.getItem(GAMEPAD_STORAGE_KEY) || '{}'); }
+                catch(e) { customGamepadRemap = {}; }
+                window.customGamepadRemap = customGamepadRemap;
+            }
+
+            // 返回默认物理键（codeMap中映射到该gameCode的键）
+            function defaultPhysFor(gameCode) {
+                var cm = window.codeMap || {};
+                for (var k in cm) {
+                    if (cm.hasOwnProperty(k) && cm[k] === gameCode) return k;
+                }
+                return null;
+            }
+
+            // 查找：哪个物理键触发此游戏键？
+            function findPhysKey(gameCode) {
+                var def = defaultPhysFor(gameCode);
+                // 检查customRemap里有没有键映射到def
+                for (var k in customRemap) {
+                    if (customRemap.hasOwnProperty(k) && customRemap[k] === def) return k;
+                }
+                return def;
+            }
+
+            // 查找：哪个手柄按钮/轴映射到此游戏键？
+            function findGamepadIdent(gameCode) {
+                var def = defaultPhysFor(gameCode);
+                for (var k in customGamepadRemap) {
+                    if (customGamepadRemap.hasOwnProperty(k) && customGamepadRemap[k] === def) return k;
+                }
+                return null;
+            }
+
+            function gamepadIdentLabel(ident) {
+                if (!ident) return '—';
+                return GAMEPAD_LABELS[ident] || ident;
+            }
+
+            function mapGamepadIdent(ident, targetDef) {
+                for (var k in customGamepadRemap) {
+                    if (customGamepadRemap.hasOwnProperty(k) && customGamepadRemap[k] === targetDef) delete customGamepadRemap[k];
+                }
+                customGamepadRemap[ident] = targetDef;
+                localStorage.setItem(GAMEPAD_STORAGE_KEY, JSON.stringify(customGamepadRemap));
+                window.customGamepadRemap = customGamepadRemap;
+                // 通知 main.js 重载
+                if (window.reloadGamepadRemap) window.reloadGamepadRemap();
+            }
+
+            function rebuild() {
+                if (!tbody) return;
+                tbody.innerHTML = '';
+                GAME_KEYS.forEach(function(gk) {
+                    var phys = findPhysKey(gk.code);
+                    var gpid = findGamepadIdent(gk.code);
+                    var tr = document.createElement('tr');
+                    tr.innerHTML = '<td class="km-gamekey">' + gk.label + '</td>' +
+                        '<td><span class="km-physkey" data-def="' + (defaultPhysFor(gk.code) || '') + '">' + physKeyLabel(phys) + '</span></td>' +
+                        '<td><span class="km-gamepadkey" data-def="' + (defaultPhysFor(gk.code) || '') + '">' + gamepadIdentLabel(gpid) + '</span></td>';
+                    tbody.appendChild(tr);
+                });
+                // 键盘键列点击
+                var physSpans = tbody.querySelectorAll('.km-physkey');
+                for (var i = 0; i < physSpans.length; i++) {
+                    physSpans[i].addEventListener('click', function() {
+                        if (listening || gamepadListening) return;
+                        listening = this;
+                        this.classList.add('listening');
+                        this.textContent = '按任意键...';
+                    });
+                }
+                // 手柄键列点击
+                var gpSpans = tbody.querySelectorAll('.km-gamepadkey');
+                for (var i = 0; i < gpSpans.length; i++) {
+                    gpSpans[i].addEventListener('click', function() {
+                        if (listening || gamepadListening) return;
+                        gamepadListening = this;
+                        this.classList.add('listening');
+                        this.textContent = '按手柄...';
+                        startGamepadPoll();
+                    });
+                }
+            }
+
+            function show() { panel.classList.add('show'); rebuild(); }
+            function hide() {
+                panel.classList.remove('show');
+                if (listening) { listening.classList.remove('listening'); rebuild(); listening = null; }
+                gamepadListening = null;
+            }
+
+            function toggle() { panel.classList.contains('show') ? hide() : show(); }
+
+            function onKeyDown(e) {
+                if (!panel.classList.contains('show')) return;
+                if (gamepadListening) return;
+                if (!listening) return;
+                if (e.key === 'Escape') { hide(); return; }
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                var targetDef = listening.getAttribute('data-def'); // 目标默认物理键，如 'ArrowDown'
+                // 删除所有映射到 targetDef 的旧条目
+                for (var k in customRemap) {
+                    if (customRemap.hasOwnProperty(k) && customRemap[k] === targetDef) delete customRemap[k];
+                }
+                // 如果用户按的键恰好就是这个默认键，等于恢复默认，不存
+                if (e.code !== targetDef) {
+                    customRemap[e.code] = targetDef;
+                }
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(customRemap));
+                window.customRemap = customRemap;
+                listening = null;
+                rebuild();
+            }
+
+            function resetKeyboard() {
+                customRemap = {};
+                localStorage.removeItem(STORAGE_KEY);
+                window.customRemap = customRemap;
+                rebuild();
+            }
+
+            function resetGamepad() {
+                customGamepadRemap = {};
+                localStorage.removeItem(GAMEPAD_STORAGE_KEY);
+                window.customGamepadRemap = customGamepadRemap;
+                if (window.reloadGamepadRemap) window.reloadGamepadRemap();
+                rebuild();
+            }
+
+            function startGamepadPoll() {
+                function poll() {
+                    if (!gamepadListening) return;
+                    var gamepads = navigator.getGamepads();
+                    var gp = null;
+                    for (var i = 0; i < gamepads.length; i++) { if (gamepads[i]) { gp = gamepads[i]; break; } }
+                    if (!gp) { requestAnimationFrame(poll); return; }
+
+                    var targetDef = gamepadListening.getAttribute('data-def');
+                    // 检查按键
+                    for (var i = 0; i < gp.buttons.length; i++) {
+                        if (gp.buttons[i].pressed) {
+                            mapGamepadIdent('b' + i, targetDef);
+                            gamepadListening = null;
+                            rebuild();
+                            return;
+                        }
+                    }
+                    // 检查轴（左摇杆 + D-pad）
+                    var axes = [
+                        {a:0, n:'axis0-', p:'axis0+'}, {a:1, n:'axis1-', p:'axis1+'},
+                        {a:6, n:'axis6-', p:'axis6+'}, {a:7, n:'axis7-', p:'axis7+'}
+                    ];
+                    for (var j = 0; j < axes.length; j++) {
+                        var val = gp.axes[axes[j].a] || 0;
+                        if (val < -0.5) { mapGamepadIdent(axes[j].n, targetDef); gamepadListening = null; rebuild(); return; }
+                        if (val > 0.5)  { mapGamepadIdent(axes[j].p, targetDef); gamepadListening = null; rebuild(); return; }
+                    }
+                    requestAnimationFrame(poll);
+                }
+                requestAnimationFrame(poll);
+            }
+
+            function onGlobalKey(e) {
+                if (e.code === 'KeyP' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggle();
+                }
+            }
+
+            load();
+            loadGamepad();
+            panel = document.getElementById('keymap-panel');
+            tbody = document.querySelector('#keymap-table tbody');
+
+            document.addEventListener('keydown', onKeyDown, true);
+            document.addEventListener('keydown', onGlobalKey, true);
+
+            var backdrop = panel.querySelector('.keymap-backdrop');
+            if (backdrop) backdrop.addEventListener('click', hide);
+
+            var resetKbdBtn = document.getElementById('keymap-reset-kbd');
+            if (resetKbdBtn) resetKbdBtn.addEventListener('click', resetKeyboard);
+            var resetGpBtn = document.getElementById('keymap-reset-gp');
+            if (resetGpBtn) resetGpBtn.addEventListener('click', resetGamepad);
+        })();
+    </script>
+</body>
+</html>

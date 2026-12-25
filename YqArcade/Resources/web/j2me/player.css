@@ -1,0 +1,574 @@
+/* ============================================================
+   J2ME Player — 独立样式文件（CheerpJ + freej2me-web）
+   ============================================================ */
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    background: #222;
+}
+#screen-area {
+    background-color: #222;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#screen-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 1;
+    background-color: #1a1a1a;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+/* 骨架屏：图片加载前微光扫描 */
+#screen-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
+    animation: bg-shimmer 2s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes bg-shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+/* 图片加载后隐藏骨架 */
+#screen-bg.loaded::after {
+    display: none;
+}
+#display {
+    background-color: black;
+    zoom: 1;
+    image-rendering: pixelated;
+    position: relative;
+    z-index: 1;
+}
+#display:focus {
+    outline: none;
+}
+#loading {
+    position: relative;
+    z-index: 1;
+    color: #ccc;
+    font-size: 1.2em;
+}
+
+/* 启动选择 UI —— 全部限定在 #loading 内，不影响旧存档弹窗 */
+#loading.launch-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 1em;
+}
+#loading.launch-choice button {
+    width: 220px;
+    padding: 14px 0;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #2a2a2a;
+    color: #ddd;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+#loading.launch-choice button:hover { background: #3a3a3a; }
+#loading.launch-choice button:active { background: #4a4a4a; }
+#loading .save-picker-title {
+    font-size: 1em;
+    color: #aaa;
+    margin-bottom: 12px;
+}
+#loading #launch-save-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 0 8px;
+}
+#loading .slot-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    background: #1e1e1e;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+#loading .slot-card:hover { background: #2a2a2a; }
+#loading .slot-card img {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #111;
+    flex-shrink: 0;
+}
+#loading .slot-info { display: flex; flex-direction: column; gap: 4px; }
+#loading .slot-num { color: #ddd; font-size: 1em; font-weight: 500; }
+#loading .slot-time { color: #888; font-size: 0.85em; }
+#loading .save-picker-back {
+    margin-top: 12px;
+    padding: 8px 0;
+    color: #888;
+    font-size: 0.95em;
+    cursor: pointer;
+    text-align: center;
+}
+#loading .save-picker-back:hover { color: #ccc; }
+
+/* 虚拟键盘 */
+.keypad-part {
+    background-color: #1a1a1a;
+    padding: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.key-grid {
+    display: grid;
+    gap: 3px;
+    width: 100%;
+    height: 100%;
+}
+
+.left-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.right-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+}
+
+.key {
+    background-color: #333;
+    color: #e0e0e0;
+    border: 1px solid #444;
+    border-radius: 4px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color 0.1s ease;
+    line-height: 1.1;
+    min-height: 0;
+}
+.key span {
+    font-size: 0.45em;
+    font-weight: normal;
+    margin-top: 1px;
+    color: #888;
+}
+
+.key.active {
+    background-color: #5a5a5a;
+}
+
+.arrow-key {
+    font-size: 1.6em;
+}
+
+.ok-key {
+    font-size: 1.1em;
+    background-color: #445;
+    border-color: #556;
+}
+
+.small-key {
+    width: 60%;
+    height: 60%;
+    font-size: 0.8em;
+    align-self: end;
+    padding: 1px;
+    line-height: 1;
+}
+
+.small-key-left {
+    justify-self: left;
+}
+
+.small-key-right {
+    justify-self: right;
+}
+
+#left-keys,
+#right-keys {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    z-index: 10;
+}
+
+#left-keys {
+    left: 0;
+}
+
+#right-keys {
+    right: 0;
+}
+
+body.kbd-portrait #left-keys,
+body.kbd-portrait #right-keys,
+body.kbd-landscape #left-keys,
+body.kbd-landscape #right-keys {
+    display: flex;
+}
+
+/* 竖屏：底部键盘 180px */
+body.kbd-portrait #left-keys,
+body.kbd-portrait #right-keys {
+    width: 50%;
+    height: 180px;
+}
+body.kbd-portrait #screen-area {
+    bottom: 180px;
+}
+
+/* 横屏：左右键盘各 200px */
+body.kbd-landscape #left-keys,
+body.kbd-landscape #right-keys {
+    width: 200px;
+    height: 100%;
+}
+body.kbd-landscape #left-keys .key-grid,
+body.kbd-landscape #right-keys .key-grid {
+    max-height: 360px;
+}
+body.kbd-landscape #screen-area {
+    left: 200px;
+    right: 200px;
+}
+
+/* 平板：浮动叠加布局，按键正方形 */
+body.kbd-tablet #left-keys {
+    display: flex;
+    width: 150px;
+    height: 198px;
+    left: 20px;
+    bottom: 20px;
+}
+
+body.kbd-tablet #right-keys {
+    display: flex;
+    width: 150px;
+    height: 200px;
+    right: 20px;
+    bottom: 20px;
+}
+body.kbd-tablet #left-keys .key-grid,
+body.kbd-tablet #right-keys .key-grid {
+    max-height: none;
+}
+
+/* 平板端所有皮肤键盘背景透明 */
+body.kbd-tablet.skin-vibrant .keypad-part,
+body.kbd-tablet.skin-ocean .keypad-part,
+body.kbd-tablet.skin-retro .keypad-part,
+body.kbd-tablet.skin-purple .keypad-part,
+body.kbd-tablet.skin-neon .keypad-part,
+body.kbd-tablet.skin-crystal .keypad-part,
+body.kbd-tablet.skin-frost .keypad-part,
+body.kbd-tablet.skin-aurum .keypad-part {
+    background-color: transparent !important;
+}
+body.kbd-tablet #screen-area {
+    /* 键盘已改为浮动叠加布局，不再需要左右留白 */
+}
+
+/* ============================================================
+   存档/读档弹窗
+   ============================================================ */
+#save-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+#save-modal-overlay.open {
+    display: flex;
+}
+
+#save-modal {
+    width: 90vw;
+    max-width: 480px;
+    color: #fff;
+    font-family: sans-serif;
+}
+
+#save-modal h2 {
+    text-align: center;
+    font-size: 1.1em;
+    margin: 0 0 12px;
+    font-weight: normal;
+    color: #aaa;
+}
+
+#save-modal .slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.slot-card {
+    background: #1a1a1a;
+    border: 2px solid #333;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    position: relative;
+}
+.slot-card:active {
+    border-color: #777;
+}
+.slot-card.empty .slot-thumb {
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #444;
+    font-size: 2em;
+}
+.slot-thumb {
+    height: 160px;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+.slot-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+.slot-info {
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 0.7em;
+    color: #777;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.slot-delete-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.15s, background 0.15s, color 0.15s;
+    padding: 0;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+.slot-card:hover .slot-delete-btn {
+    opacity: 1;
+}
+.slot-delete-btn:hover {
+    background: rgba(220, 50, 50, 0.85);
+    color: #fff;
+}
+
+/* 触屏设备：删除按钮始终可见，增大触摸区域 */
+@media (pointer: coarse) {
+    .slot-delete-btn {
+        opacity: 0.7;
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+    }
+}
+
+/* 删除确认弹窗 */
+#delete-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 210;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+#delete-confirm-overlay.open {
+    display: flex;
+}
+
+#delete-confirm {
+    width: 90vw;
+    max-width: 320px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 24px;
+    color: #fff;
+    font-family: sans-serif;
+    text-align: center;
+}
+
+.delete-confirm-msg {
+    margin: 0 0 16px;
+    font-size: 0.95em;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+#delete-confirm .actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+#delete-confirm .actions button {
+    background: #333;
+    color: #aaa;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 6px 24px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+#delete-confirm .actions button:active {
+    background: #444;
+    color: #fff;
+}
+#delete-confirm .actions button.danger {
+    background: rgba(220, 50, 50, 0.3);
+    border-color: rgba(220, 50, 50, 0.5);
+    color: #f66;
+}
+#delete-confirm .actions button.danger:hover {
+    background: rgba(220, 50, 50, 0.7);
+    color: #fff;
+}
+
+/* 覆盖确认弹窗 */
+#overwrite-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+#overwrite-confirm-overlay.open {
+    display: flex;
+}
+
+#overwrite-confirm {
+    width: 90vw;
+    max-width: 320px;
+    background: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 24px;
+    color: #fff;
+    font-family: sans-serif;
+    text-align: center;
+}
+
+.overwrite-confirm-msg {
+    margin: 0 0 16px;
+    font-size: 0.95em;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+#overwrite-confirm .actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+#overwrite-confirm .actions button {
+    background: #333;
+    color: #aaa;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 6px 24px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+#overwrite-confirm .actions button:active {
+    background: #444;
+    color: #fff;
+}
+#overwrite-confirm .actions button.danger {
+    background: rgba(220, 80, 30, 0.3);
+    border-color: rgba(220, 80, 30, 0.5);
+    color: #f90;
+}
+#overwrite-confirm .actions button.danger:hover {
+    background: rgba(220, 80, 30, 0.7);
+    color: #fff;
+}
+
+#save-modal .actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+#save-modal .actions button {
+    background: #333;
+    color: #aaa;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 6px 20px;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+#save-modal .actions button:active {
+    background: #444;
+    color: #fff;
+}

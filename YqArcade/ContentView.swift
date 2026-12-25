@@ -1,77 +1,105 @@
 import SwiftUI
 import WebKit
 
-/// 模拟器前端地址：Mac 上 WebPreview 的局域网服务
-/// 换网络后改这里即可（Mac IP + serve.py 端口）
-private let kAppURL = "http://192.168.2.107:9000/index.html"
-
-struct WebView: UIViewRepresentable {
-    let urlString: String
-
-    func makeUIView(context: Context) -> WKWebView {
-        let cfg = WKWebViewConfiguration()
-        cfg.allowsInlineMediaPlayback = true
-        cfg.mediaTypesRequiringUserActionForPlayback = []
-        cfg.preferences.javaScriptCanOpenWindowsAutomatically = true
-        cfg.setValue(true, forKey: "allowUniversalAccessFromFileURLs")
-
-        let web = WKWebView(frame: .zero, configuration: cfg)
-        web.navigationDelegate = context.coordinator
-        web.allowsBackForwardNavigationGestures = false
-        web.scrollView.bounces = false
-        web.scrollView.contentInsetAdjustmentBehavior = .never
-        web.isOpaque = false
-        web.backgroundColor = UIColor(red: 0.04, green: 0.05, blue: 0.09, alpha: 1)
-        web.scrollView.backgroundColor = web.backgroundColor
-        web.allowsLinkPreview = false
-
-        if let url = URL(string: urlString) {
-            web.load(URLRequest(url: url))
+/// 资源根目录：优先 bundle 内 Resources/（folder reference 原样拷贝），否则退回 bundle 根。
+enum AppResources {
+    static var root: URL {
+        if let res = Bundle.main.resourceURL {
+            let nested = res.appendingPathComponent("Resources")
+            if FileManager.default.fileExists(atPath: nested.appendingPathComponent("roms").path) {
+                return nested
+            }
+            return res
         }
-        return web
+        return URL(fileURLWithPath: NSTemporaryDirectory())
     }
 
-    func updateUIView(_ uiView: WKWebView, context: Context) {}
-
-    func makeCoordinator() -> Coordinator { Coordinator() }
-
-    final class Coordinator: NSObject, WKNavigationDelegate {
-        func webView(_ webView: WKWebView,
-                     didFailProvisionalNavigation navigation: WKNavigation!,
-                     withError error: Error) {
-            show(webView, error.localizedDescription)
-        }
-
-        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-            show(webView, error.localizedDescription)
-        }
-
-        private func show(_ webView: WKWebView, _ msg: String) {
-            let html = """
-            <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-            <style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
-            background:#0a0d17;color:#dfe6ff;font:15px -apple-system;text-align:center;padding:24px;line-height:1.6}
-            b{color:#4fd8ff}</style></head><body><div>
-            <div style="font-size:17px;font-weight:600;margin-bottom:10px">连不上模拟器服务</div>
-            <div style="opacity:.7">\(msg)</div>
-            <div style="margin-top:14px;opacity:.6;font-size:13px">请在 Mac 上运行 WebPreview 的 serve.py，<br>并确认与本机在同一 Wi-Fi。</div>
-            <div style="margin-top:16px;opacity:.5;font-size:12px"><b>\(kAppURL)</b></div>
-            </div></body></html>
-            """
-            webView.loadHTMLString(html, baseURL: nil)
-        }
+    static func roms(for platform: String) -> [String] {
+        let dir = root.appendingPathComponent("roms/\(platform)")
+        let items = (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []
+        return items
+            .filter { ["jar", "jad"].contains(($0 as NSString).pathExtension.lowercased()) }
+            .sorted()
     }
 }
 
 struct ContentView: View {
+    @State private var page: URL?
+    @State private var starting = false
+
+    private let roms = AppResources.roms(for: "j2me")
+
     var body: some View {
         ZStack {
-            Color(red: 0.04, green: 0.05, blue: 0.09).ignoresSafeArea()
-            WebView(urlString: kAppURL)
-                .ignoresSafeArea(.all)
+            Color.black.ignoresSafeArea()
+
+            if let page {
+                GameWebView(url: page).ignoresSafeArea()
+            } else {
+                library
+            }
         }
         .preferredColorScheme(.dark)
         .statusBarHidden(true)
+    }
+
+    private var library: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("JAVA 游戏").font(.system(size: 26, weight: .heavy)).foregroundColor(.white)
+                    Text("\(roms.count) 个 MIDlet  |  freej2me + CheerpJ")
+                        .font(.system(size: 12)).foregroundColor(.white.opacity(0.45))
+                }
+                Spacer()
+                if starting { ProgressView().tint(.white) }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 24)
+
+            if roms.isEmpty {
+                Text("Resources/roms/j2me 下没有 jar")
+                    .font(.system(size: 14)).foregroundColor(.white.opacity(0.5))
+                    .padding(.horizontal, 20)
+            } else {
+                ScrollView {
+                    VStack(spacing: 10) {
+                        ForEach(roms, id: \.self) { name in
+                            Button { launch(name) } label: {
+                                HStack {
+                                    Text(name).font(.system(size: 15, weight: .medium)).foregroundColor(.white)
+                                    Spacer()
+                                    Image(systemName: "play.fill").foregroundColor(.cyan)
+                                }
+                                .padding(.horizontal, 16).padding(.vertical, 14)
+                                .background(Color.white.opacity(0.06))
+                                .cornerRadius(12)
+                            }
+                            .disabled(starting)
+                        }
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 32)
+                }
+            }
+        }
+    }
+
+    private func launch(_ jarName: String) {
+        guard !starting else { return }
+        starting = true
+        let root = AppResources.root
+        DispatchQueue.global(qos: .userInitiated).async {
+            let base = LocalWebServer.shared.start(root: root)
+            DispatchQueue.main.async {
+                starting = false
+                guard let base,
+                      let j2mePage = J2MEPage(base: base, jarRelativePath: "roms/j2me/\(jarName)") else {
+                    return
+                }
+                page = j2mePage.url
+            }
+        }
     }
 }
 

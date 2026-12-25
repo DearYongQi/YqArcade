@@ -10,6 +10,22 @@
 		649BE9B268C3C17116C74D4E /* YqArcadeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DFC2D65C6578961BEB13EF7 /* YqArcadeApp.swift */; };
 		E8C26610AF1B29FA4BE2DFA9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE6D5BA38945CD075CB19010 /* ContentView.swift */; };
 		E4F8F549086B9EE487FF1FDA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CAE697CF0C0AF42D19B5D83F /* Assets.xcassets */; };
+		CBB3DE820A11CF1473F0A5EC /* GamePlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EB0EE9B8EA6E0D947527E8F /* GamePlayerView.swift */; };
+		95A6E44E58DA3BF6821692B5 /* LocalWebServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20714DE2C320B5E4367FCE8 /* LocalWebServer.swift */; };
+		D429359AC6DDD210C813E377 /* GCDWebServer.m in Sources */ = {isa = PBXBuildFile; fileRef = 6114FE34890206E7FF825DF0 /* GCDWebServer.m */; };
+		1D17F996E332AE0C03EF93F3 /* GCDWebServerConnection.m in Sources */ = {isa = PBXBuildFile; fileRef = DE76593F43B47C9BB46DA0D9 /* GCDWebServerConnection.m */; };
+		52BC9967CCA7847364058AB4 /* GCDWebServerDataRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 46DE7BFB60D2FEB7182AB5BB /* GCDWebServerDataRequest.m */; };
+		7A636AB1BE27641DAD19F6A7 /* GCDWebServerDataResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 7AF114A172DD5A492C82A3C5 /* GCDWebServerDataResponse.m */; };
+		BA9337A8C76847F15014B311 /* GCDWebServerErrorResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 4A6A9AD91111A8260BBF0F0F /* GCDWebServerErrorResponse.m */; };
+		9B568BF1A077F4D908E1ABC6 /* GCDWebServerFileRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 7349B10349EF657764EAA95A /* GCDWebServerFileRequest.m */; };
+		620367B475B7EFC4B6206766 /* GCDWebServerFileResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = D856C3F34831E092E79BAED4 /* GCDWebServerFileResponse.m */; };
+		0F5FF9802D3435F3D8FD3023 /* GCDWebServerFunctions.m in Sources */ = {isa = PBXBuildFile; fileRef = 0DA2F4C4313C09642D3DDEB4 /* GCDWebServerFunctions.m */; };
+		29D25D6903BD773D21197E3A /* GCDWebServerMultiPartFormRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 2352E05CC15C517CACB796C7 /* GCDWebServerMultiPartFormRequest.m */; };
+		7A45E7888460FC13B90D6D31 /* GCDWebServerRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = DE0768B834109DC68AC68F21 /* GCDWebServerRequest.m */; };
+		E3E9E2A6EE17B6F76D993F57 /* GCDWebServerResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 446ADA6981F961A2C5414DBC /* GCDWebServerResponse.m */; };
+		1C3200A29D15F3378BE16CDC /* GCDWebServerStreamedResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = E3C5878527E647740AB781F7 /* GCDWebServerStreamedResponse.m */; };
+		50ECC337C6868CD162F4C993 /* GCDWebServerURLEncodedFormRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 24889726A0683685A3360877 /* GCDWebServerURLEncodedFormRequest.m */; };
+		A59E3D938CC56AAE4C8C85CB /* Resources in Resources */ = {isa = PBXBuildFile; fileRef = E986C4A02CF9633B97FC8647 /* Resources */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -17,6 +33,22 @@
 		AE6D5BA38945CD075CB19010 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		CAE697CF0C0AF42D19B5D83F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		04AFD288DF1952E3A77C2777 /* YqArcade.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YqArcade.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2EB0EE9B8EA6E0D947527E8F /* GamePlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamePlayerView.swift; sourceTree = "<group>"; };
+		E20714DE2C320B5E4367FCE8 /* LocalWebServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalWebServer.swift; sourceTree = "<group>"; };
+		6114FE34890206E7FF825DF0 /* GCDWebServer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServer.m; sourceTree = "<group>"; };
+		DE76593F43B47C9BB46DA0D9 /* GCDWebServerConnection.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServerConnection.m; sourceTree = "<group>"; };
+		46DE7BFB60D2FEB7182AB5BB /* GCDWebServerDataRequest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServerDataRequest.m; sourceTree = "<group>"; };
+		7AF114A172DD5A492C82A3C5 /* GCDWebServerDataResponse.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServerDataResponse.m; sourceTree = "<group>"; };
+		4A6A9AD91111A8260BBF0F0F /* GCDWebServerErrorResponse.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServerErrorResponse.m; sourceTree = "<group>"; };
+		7349B10349EF657764EAA95A /* GCDWebServerFileRequest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServerFileRequest.m; sourceTree = "<group>"; };
+		D856C3F34831E092E79BAED4 /* GCDWebServerFileResponse.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServerFileResponse.m; sourceTree = "<group>"; };
+		0DA2F4C4313C09642D3DDEB4 /* GCDWebServerFunctions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServerFunctions.m; sourceTree = "<group>"; };
+		2352E05CC15C517CACB796C7 /* GCDWebServerMultiPartFormRequest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServerMultiPartFormRequest.m; sourceTree = "<group>"; };
+		DE0768B834109DC68AC68F21 /* GCDWebServerRequest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServerRequest.m; sourceTree = "<group>"; };
+		446ADA6981F961A2C5414DBC /* GCDWebServerResponse.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServerResponse.m; sourceTree = "<group>"; };
+		E3C5878527E647740AB781F7 /* GCDWebServerStreamedResponse.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServerStreamedResponse.m; sourceTree = "<group>"; };
+		24889726A0683685A3360877 /* GCDWebServerURLEncodedFormRequest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GCDWebServerURLEncodedFormRequest.m; sourceTree = "<group>"; };
+		E986C4A02CF9633B97FC8647 /* Resources */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Resources; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -43,6 +75,10 @@
 			children = (
 				9DFC2D65C6578961BEB13EF7 /* YqArcadeApp.swift */,
 				AE6D5BA38945CD075CB19010 /* ContentView.swift */,
+				2EB0EE9B8EA6E0D947527E8F /* GamePlayerView.swift */,
+				E20714DE2C320B5E4367FCE8 /* LocalWebServer.swift */,
+				E986C4A02CF9633B97FC8647 /* Resources */,
+				72E0F384A8E623AF643BEAF7 /* Vendor */,
 				CAE697CF0C0AF42D19B5D83F /* Assets.xcassets */,
 			);
 			path = YqArcade;
@@ -54,6 +90,34 @@
 				04AFD288DF1952E3A77C2777 /* YqArcade.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		72E0F384A8E623AF643BEAF7 /* Vendor */ = {
+			isa = PBXGroup;
+			children = (
+				4D354CFF8EE637677C1C94F6 /* GCDWebServer */,
+			);
+			path = Vendor;
+			sourceTree = "<group>";
+		};
+		4D354CFF8EE637677C1C94F6 /* GCDWebServer */ = {
+			isa = PBXGroup;
+			children = (
+				6114FE34890206E7FF825DF0 /* GCDWebServer.m */,
+				DE76593F43B47C9BB46DA0D9 /* GCDWebServerConnection.m */,
+				46DE7BFB60D2FEB7182AB5BB /* GCDWebServerDataRequest.m */,
+				7AF114A172DD5A492C82A3C5 /* GCDWebServerDataResponse.m */,
+				4A6A9AD91111A8260BBF0F0F /* GCDWebServerErrorResponse.m */,
+				7349B10349EF657764EAA95A /* GCDWebServerFileRequest.m */,
+				D856C3F34831E092E79BAED4 /* GCDWebServerFileResponse.m */,
+				0DA2F4C4313C09642D3DDEB4 /* GCDWebServerFunctions.m */,
+				2352E05CC15C517CACB796C7 /* GCDWebServerMultiPartFormRequest.m */,
+				DE0768B834109DC68AC68F21 /* GCDWebServerRequest.m */,
+				446ADA6981F961A2C5414DBC /* GCDWebServerResponse.m */,
+				E3C5878527E647740AB781F7 /* GCDWebServerStreamedResponse.m */,
+				24889726A0683685A3360877 /* GCDWebServerURLEncodedFormRequest.m */,
+			);
+			path = GCDWebServer;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -115,6 +179,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E4F8F549086B9EE487FF1FDA /* Assets.xcassets in Resources */,
+				A59E3D938CC56AAE4C8C85CB /* Resources in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -126,6 +191,21 @@
 			buildActionMask = 2147483647;
 			files = (
 				E8C26610AF1B29FA4BE2DFA9 /* ContentView.swift in Sources */,
+				CBB3DE820A11CF1473F0A5EC /* GamePlayerView.swift in Sources */,
+				95A6E44E58DA3BF6821692B5 /* LocalWebServer.swift in Sources */,
+				D429359AC6DDD210C813E377 /* GCDWebServer.m in Sources */,
+				1D17F996E332AE0C03EF93F3 /* GCDWebServerConnection.m in Sources */,
+				52BC9967CCA7847364058AB4 /* GCDWebServerDataRequest.m in Sources */,
+				7A636AB1BE27641DAD19F6A7 /* GCDWebServerDataResponse.m in Sources */,
+				BA9337A8C76847F15014B311 /* GCDWebServerErrorResponse.m in Sources */,
+				9B568BF1A077F4D908E1ABC6 /* GCDWebServerFileRequest.m in Sources */,
+				620367B475B7EFC4B6206766 /* GCDWebServerFileResponse.m in Sources */,
+				0F5FF9802D3435F3D8FD3023 /* GCDWebServerFunctions.m in Sources */,
+				29D25D6903BD773D21197E3A /* GCDWebServerMultiPartFormRequest.m in Sources */,
+				7A45E7888460FC13B90D6D31 /* GCDWebServerRequest.m in Sources */,
+				E3E9E2A6EE17B6F76D993F57 /* GCDWebServerResponse.m in Sources */,
+				1C3200A29D15F3378BE16CDC /* GCDWebServerStreamedResponse.m in Sources */,
+				50ECC337C6868CD162F4C993 /* GCDWebServerURLEncodedFormRequest.m in Sources */,
 				649BE9B268C3C17116C74D4E /* YqArcadeApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -225,6 +305,16 @@
 		F4FDB706663EB9F893111531 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/YqArcade/Vendor/GCDWebServer",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lz",
+				);
+				SWIFT_OBJC_BRIDGING_HEADER = "YqArcade/YqArcade-Bridging-Header.h";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
@@ -248,6 +338,16 @@
 		C37986A3B8EF40B63A3BF81A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/YqArcade/Vendor/GCDWebServer",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lz",
+				);
+				SWIFT_OBJC_BRIDGING_HEADER = "YqArcade/YqArcade-Bridging-Header.h";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;

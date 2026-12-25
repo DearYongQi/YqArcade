@@ -1,1 +1,0 @@
-{"name":"wb","private":true,"dependencies":{"@thenick775/mgba-wasm":"^2.7.1","gbajs":"^1.1.2","wasmboy":"^0.7.1"}}
