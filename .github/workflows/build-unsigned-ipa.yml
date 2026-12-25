@@ -1,10 +1,12 @@
 name: Build unsigned IPA
 
-# 用途：在 GitHub 的免费 macOS 机器上编译，产出未签名 ipa，本机不需要装 Xcode。
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -39,11 +41,20 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/YqArcade.app Payload/
           zip -qry YqArcade-unsigned.ipa Payload
           ls -lh YqArcade-unsigned.ipa
-          unzip -l YqArcade-unsigned.ipa | head -20
+          unzip -l YqArcade-unsigned.ipa | head -30
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: YqArcade-unsigned-ipa
           path: YqArcade-unsigned.ipa
-          retention-days: 30
+          retention-days: 90
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: YqArcade build ${{ github.run_number }}
+          files: YqArcade-unsigned.ipa
+          draft: false
+          prerelease: true
