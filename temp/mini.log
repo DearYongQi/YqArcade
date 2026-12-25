@@ -1,0 +1,89 @@
+Serving HTTP on 127.0.0.1 port 9002 (http://127.0.0.1:9002/) ...
+127.0.0.1 - - [25/Dec/2026 21:17:30] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:30] "GET /loader.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /loader.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /src/emulator.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /src/nipplejs.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /src/shaders.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /src/storage.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /src/gamepad.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /src/GameManager.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /src/socket.io.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /src/compression.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /emulator.css HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /localization/zh-CN.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /cores/reports/fceumm.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /cores/fceumm-legacy-wasm.data HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /compression/extract7z.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:17:43] "GET /007%E5%8A%A0%E5%BC%BA%E7%89%88.nes HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:20:40] "GET /index-cdn.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:21:30] "GET /index-cdn.html HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 21:22:18] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /loader.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /src/emulator.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /src/nipplejs.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /src/shaders.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /src/storage.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /src/gamepad.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /src/GameManager.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /src/socket.io.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /src/compression.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /emulator.css HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /localization/zh-CN.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /cores/reports/fceumm.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /cores/fceumm-legacy-wasm.data HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:19] "GET /compression/extract7z.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:21] "GET /007%E5%8A%A0%E5%BC%BA%E7%89%88.nes HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:22:29] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:22:29] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:26:20] "HEAD /007%E5%8A%A0%E5%BC%BA%E7%89%88.nes HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:26:20] "GET /007%E5%8A%A0%E5%BC%BA%E7%89%88.nes HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /loader.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /src/emulator.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /src/nipplejs.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /src/shaders.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /src/storage.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /src/gamepad.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /src/GameManager.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /src/socket.io.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /src/compression.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /emulator.css HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /localization/zh-CN.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:13] "GET /cores/reports/fceumm.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:14] "GET /cores/fceumm-legacy-wasm.data HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:14] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:45:14] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:45:14] "GET /compression/extract7z.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:45:14] "GET /007%E5%8A%A0%E5%BC%BA%E7%89%88.nes HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:46:45] "GET /index.html HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 21:46:45] "GET /emulator.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:48:00] "GET /index.html HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 21:49:08] "GET /index.html HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /loader.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /src/emulator.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /src/nipplejs.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /src/shaders.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /src/storage.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /src/gamepad.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /src/GameManager.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /src/socket.io.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /src/compression.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /emulator.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /localization/zh-CN.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /cores/reports/fceumm.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /cores/fceumm-legacy-wasm.data HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /compression/extract7z.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:50:28] "GET /007%E5%8A%A0%E5%BC%BA%E7%89%88.nes HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:51:10] "GET /index.html HTTP/1.1" 304 -

@@ -1,0 +1,26 @@
+serving . on 9000
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54420)
+Traceback (most recent call last):
+  File "/Users/liangyongqi/Library/Application Support/com.tencent.mac.marvis/components/MarvisAgent/Versions/1.0.0.10530/runtime/python311/lib/python3.11/socketserver.py", line 691, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Users/liangyongqi/Library/Application Support/com.tencent.mac.marvis/components/MarvisAgent/Versions/1.0.0.10530/runtime/python311/lib/python3.11/socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Users/liangyongqi/Desktop/YqArcade/WebPreview/serve.py", line 11, in __init__
+    super().__init__(*a, directory=ROOT, **kw)
+  File "/Users/liangyongqi/Library/Application Support/com.tencent.mac.marvis/components/MarvisAgent/Versions/1.0.0.10530/runtime/python311/lib/python3.11/http/server.py", line 671, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Users/liangyongqi/Library/Application Support/com.tencent.mac.marvis/components/MarvisAgent/Versions/1.0.0.10530/runtime/python311/lib/python3.11/socketserver.py", line 755, in __init__
+    self.handle()
+  File "/Users/liangyongqi/Library/Application Support/com.tencent.mac.marvis/components/MarvisAgent/Versions/1.0.0.10530/runtime/python311/lib/python3.11/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/Users/liangyongqi/Library/Application Support/com.tencent.mac.marvis/components/MarvisAgent/Versions/1.0.0.10530/runtime/python311/lib/python3.11/http/server.py", line 424, in handle_one_request
+    method()
+  File "/Users/liangyongqi/Library/Application Support/com.tencent.mac.marvis/components/MarvisAgent/Versions/1.0.0.10530/runtime/python311/lib/python3.11/http/server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/Users/liangyongqi/Desktop/YqArcade/WebPreview/serve.py", line 69, in copyfile
+    outputfile.write(chunk)
+  File "/Users/liangyongqi/Library/Application Support/com.tencent.mac.marvis/components/MarvisAgent/Versions/1.0.0.10530/runtime/python311/lib/python3.11/socketserver.py", line 834, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------

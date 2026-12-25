@@ -1,0 +1,146 @@
+Serving HTTP on 0.0.0.0 port 9001 (http://0.0.0.0:9001/) ...
+127.0.0.1 - - [25/Dec/2026 20:56:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:33] "GET /css/emulator.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:33] "GET /roms/manifest.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:33] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:33] "GET /js/store.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /platforms/fc.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /platforms/gba.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /platforms/gbc.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /platforms/flash.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /platforms/j2me.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /platforms/h5.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /data/loader.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /data/emulator.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /data/emulator.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /data/localization/zh-CN.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /data/cores/reports/mgba.json HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:06:34] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:06:34] "GET /data/cores/mgba-legacy-wasm.data HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /css/emulator.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /roms/manifest.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /js/store.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /platforms/fc.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /platforms/gba.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /platforms/gbc.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /platforms/h5.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /platforms/flash.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /platforms/j2me.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /data/loader.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /data/emulator.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /data/emulator.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:20] "GET /data/localization/zh-CN.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:21] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:07:21] "GET /data/cores/reports/mgba.json HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:07:21] "GET /data/cores/mgba-legacy-wasm.data HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:21] "GET /data/compression/extract7z.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:21] "HEAD /roms/gba/GTA%20Advance%20(%E7%AE%80%E4%BD%93%E6%B1%89%E5%8C%96%E7%89%88).gba HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:07:21] "GET /roms/gba/GTA%20Advance%20(%E7%AE%80%E4%BD%93%E6%B1%89%E5%8C%96%E7%89%88).gba HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /css/emulator.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /roms/manifest.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /js/store.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /platforms/fc.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /platforms/gba.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /platforms/gbc.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /platforms/h5.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /platforms/flash.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /platforms/j2me.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /data/loader.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /data/emulator.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /data/emulator.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:51] "GET /data/localization/zh-CN.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:52] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:08:52] "GET /data/cores/reports/mgba.json HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:08:52] "GET /data/cores/mgba-legacy-wasm.data HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:52] "GET /data/compression/extract7z.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:52] "HEAD /roms/gba/GTA%20Advance%20(%E7%AE%80%E4%BD%93%E6%B1%89%E5%8C%96%E7%89%88).gba HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:08:52] "GET /roms/gba/GTA%20Advance%20(%E7%AE%80%E4%BD%93%E6%B1%89%E5%8C%96%E7%89%88).gba HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /?probe=1 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /css/emulator.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /roms/manifest.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /js/store.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /platforms/fc.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /platforms/gba.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /platforms/gbc.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /platforms/h5.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /platforms/flash.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /platforms/j2me.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /data/loader.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /data/emulator.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /data/emulator.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:51] "GET /data/localization/zh-CN.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:52] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:09:52] "GET /data/cores/reports/mgba.json HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:09:52] "GET /data/cores/mgba-legacy-wasm.data HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:52] "GET /data/compression/extract7z.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:52] "HEAD /roms/gba/GTA%20Advance%20(%E7%AE%80%E4%BD%93%E6%B1%89%E5%8C%96%E7%89%88).gba HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:09:52] "GET /roms/gba/GTA%20Advance%20(%E7%AE%80%E4%BD%93%E6%B1%89%E5%8C%96%E7%89%88).gba HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /?probe=1 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /css/emulator.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /roms/manifest.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /js/store.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /platforms/fc.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /platforms/flash.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /platforms/gba.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /platforms/gbc.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /platforms/h5.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /platforms/j2me.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /data/loader.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /data/emulator.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /data/emulator.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:48] "GET /data/localization/zh-CN.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:49] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:10:49] "GET /data/cores/reports/fceumm.json HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:10:49] "GET /data/cores/fceumm-legacy-wasm.data HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:49] "GET /data/compression/extract7z.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:49] "HEAD /roms/fc/007%E5%8A%A0%E5%BC%BA%E7%89%88.nes HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:10:49] "GET /roms/fc/007%E5%8A%A0%E5%BC%BA%E7%89%88.nes HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /?probe=1 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /css/emulator.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /roms/manifest.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /js/store.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /platforms/fc.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /platforms/gba.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /platforms/gbc.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /platforms/flash.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /platforms/h5.svg HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /platforms/j2me.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /data/loader.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /data/emulator.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /data/emulator.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:07] "GET /data/localization/zh-CN.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:08] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:12:08] "GET /data/cores/reports/fceumm.json HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 21:12:08] "GET /data/cores/fceumm-legacy-wasm.data HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:08] "GET /data/compression/extract7z.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:08] "HEAD /roms/fc/007%E5%8A%A0%E5%BC%BA%E7%89%88.nes HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:12:08] "GET /roms/fc/007%E5%8A%A0%E5%BC%BA%E7%89%88.nes HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 21:32:47] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 21:32:47] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 02:35:39] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 02:35:39] "GET /j2me/freej2me-web.jar HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 02:35:44] "GET /j2me/freej2me-web.jar HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 02:35:51] "GET /j2me/freej2me-web.jar HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 02:35:56] "GET /j2me/freej2me-web.jar HTTP/1.1" 200 -

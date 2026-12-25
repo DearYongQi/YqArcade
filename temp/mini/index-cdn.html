@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EJS CDN 对照页</title>
+<style>html,body{margin:0;height:100%;background:#000}.wrap{height:100%}</style>
+</head>
+<body>
+<div id="emu-game-container" class="wrap"></div>
+<script>
+  window.EJS_pathtodata = 'https://cdn.emulatorjs.org/4.2.3/data/';
+  window.EJS_player = '#emu-game-container';
+  window.EJS_gameUrl = './007加强版.nes';
+  window.EJS_gameName = '007加强版';
+  window.EJS_core = 'nes';
+  window.EJS_startOnLoaded = true;
+  window.EJS_language = 'zh-CN';
+</script>
+<script src="https://cdn.emulatorjs.org/4.2.3/data/loader.js"></script>
+</body>
+</html>

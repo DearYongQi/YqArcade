@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>YqArcade</title>
+<style>
+:root{--bg:#0b0d12;--card:#151a24;--line:#232b3a;--txt:#eaeef7;--dim:#7f8ba4;--accent:#3d7bfd;--accent2:#5b4bf5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,"PingFang SC",sans-serif;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+.bar{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim);padding:2px 2px 10px}
+.title{display:flex;align-items:baseline;gap:8px}
+.title h1{margin:0;font-size:24px;letter-spacing:.5px}
+.title span{font-size:11px;color:var(--dim)}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:9px}
+.row{display:flex;justify-content:space-between;font-size:13px;color:#9fabc4}
+.row b{color:var(--txt);font-weight:600}
+.stage{flex:1;min-height:0;border:1px dashed var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:13px;text-align:center;padding:16px}
+button{padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:15px;font-weight:600;width:100%}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar">
+    <div class="title"><h1>YqArcade</h1><span>热调试</span></div>
+    <div id="net">在线</div>
+  </div>
+  <div class="body">
+    <div class="stage" id="stage">开发舞台 · 需求提给我，我直接改这里</div>
+    <div class="card">
+      <div class="row"><span>视口</span><b id="screen">-</b></div>
+      <div class="row"><span>环境</span><b id="env">-</b></div>
+      <div class="row"><span>刷新时间</span><b id="bt">-</b></div>
+      <button id="btn">点我测试</button>
+      <div class="row"><span>点击</span><b id="tap">0 次</b></div>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ua=navigator.userAgent;
+$('env').textContent=/iPhone|iPad/.test(ua)?'iOS 真机':(/Mac/.test(ua)?'Mac':'其他');
+const sync=()=>{$('screen').textContent=innerWidth+'×'+innerHeight+' @'+(devicePixelRatio||1)+'x';};
+sync();addEventListener('resize',sync);addEventListener('orientationchange',()=>setTimeout(sync,120));
+$('bt').textContent=new Date().toLocaleTimeString('zh-CN');
+let n=0;$('btn').addEventListener('click',()=>{$('tap').textContent=(++n)+' 次';});
+const net=()=>$('net').textContent=navigator.onLine?'在线':'离线';
+net();addEventListener('online',net);addEventListener('offline',net);
+</script>
+</body>
+</html>

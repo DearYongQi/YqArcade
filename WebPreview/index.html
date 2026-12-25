@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>YqArcade</title>
+<link rel="stylesheet" href="css/emulator.css">
+<style>
+  /* 壳层：把 mac 项目里的模拟器布局原样铺进手机视口 */
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #1a1a2e;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  body { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; }
+  #app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+  }
+  #app > .emu-page,
+  #app > .emu-player-wrapper { flex: 1; min-height: 0; }
+  .emu-page { min-height: 0; height: 100%; overflow-y: auto; }
+  .emu-page--list { overflow: hidden; }
+  .emu-platform-card { -webkit-user-select: none; user-select: none; }
+  /* 播放区铺满：mac 项目的容器尺寸由宿主 flex 决定，这里显式撑开，避免画布高度为 0 */
+  .emu-game-aspect-wrapper { position: relative; }
+  .emu-game-aspect-wrapper .emu-game-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .emu-game-aspect-wrapper .emu-game-container canvas,
+  .emu-game-aspect-wrapper .emu-game-container > div { max-width: 100%; }
+  .emu-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(0, 0, 0, .82);
+    color: #fff;
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+    z-index: 9999;
+  }
+  .emu-toast--show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  /* 本地核心画布：在播放容器内等比铺满 */
+  .yq-core-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+  }
+  .yq-core-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.EJS_DEBUG_XX = false;</script>
+<script src="roms/manifest.js"></script>
+<script>
+// 开发期探针：URL 带 ?probe=1 时把 EJS 状态打印到左上角
+(function () {
+  window.__yqErrs = [];
+  window.addEventListener('error', function (e) { window.__yqErrs.push(String(e.message)); });
+  window.addEventListener('unhandledrejection', function (e) { window.__yqErrs.push('rej:' + e.reason); });
+  if (!location.search.includes('probe')) return;
+  var box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;font:10px/1.35 monospace;color:#3f6;background:rgba(0,0,0,.72);padding:4px 6px;white-space:pre;pointer-events:none;max-width:100%';
+  document.body.appendChild(box);
+  setInterval(function () {
+    var e = window.EJS_emulator;
+    var c = document.querySelector('.emu-game-container');
+    var r = c ? c.getBoundingClientRect() : null;
+    var cvs = [].map.call(document.querySelectorAll('canvas'), function (x) {
+      var b = x.getBoundingClientRect();
+      return x.width + 'x' + x.height + '@' + Math.round(b.width) + 'x' + Math.round(b.height);
+    });
+    box.textContent = [
+      'started:' + (e ? e.started : '-') + ' paused:' + (e ? e.paused : '-'),
+      'box:' + (r ? Math.round(r.width) + 'x' + Math.round(r.height) : '-'),
+      'canvas:' + (cvs.join(' | ') || 'none'),
+      'err:' + (window.__yqErrs.slice(-2).join(' ; ') || 'none')
+    ].join('\n');
+  }, 700);
+})();
+</script>
+<script type="module" src="js/app.js?v=2026122601"></script>
+</body>
+</html>
